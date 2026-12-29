@@ -2,7 +2,7 @@
 
 API para solicitar análisis técnico sobre datos ficticios, seguir su ejecución y aprobar operaciones críticas.
 
-**Estado:** infraestructura verificada con modelos simulados; corrida con proveedor y costos pendientes  
+**Estado:** las cinco solicitudes concurrentes se completaron con el modelo simulado. La validación con un modelo real está en proceso.<br>
 **Tipo:** API con worker independiente  
 **Stack:** Python 3.14, FastAPI, LangGraph, Redis y Phoenix
 
@@ -322,7 +322,11 @@ En Phoenix, localizar el proyecto y la corrida por su batch_id. Confirmar los ci
 
 Guardar en screenshots/ capturas de la lista de trazas, una traza detallada, el costo por ejecución y el p95. Antes de usar una estadística del dashboard, comprobar que su filtro corresponda a la misma corrida y a las cinco ejecuciones completas; una estadística de todo el proyecto con otras trazas no cumple ese objetivo. Si la vista no aplica ese filtro a la estadística, ajustar la captura o la corrida antes de dar la evidencia por completa.
 
-Las capturas incluidas se tomaron del dashboard real con modelos simulados. Falta una corrida de cinco solicitudes con proveedor real y su evidencia de costos y latencia cuando haya saldo y autorización. Los ceros o campos vacíos de costo en el mock no se presentan como costo de llamadas reales.
+### Próxima prueba con Gemini
+
+Las capturas actuales muestran las cinco ejecuciones con el modelo simulado en Phoenix. El p95 de 0,28 s corresponde a esa prueba. Como no hubo llamadas a un modelo real, los campos de costo aparecen en cero o vacíos.
+
+El próximo paso es integrar Google Gemini y repetir las cinco solicitudes concurrentes con su cuota gratuita. Una vez verificada la corrida, se actualizará este README y se agregarán en `screenshots/` las trazas, el consumo de tokens, el costo estimado por ejecución y la latencia p95 del mismo lote. El costo estimado por Phoenix se distinguirá del importe facturado por el proveedor.
 
 El [repositorio es público](https://github.com/FedeGonzalo16/-API-de-producci-n-y-monitoreo-activo) y se verificó un git clone desde GitHub, el build de esa copia y las 58 pruebas dentro de su imagen, con Redis real y sin omisiones. Lo pendiente de la consigna es la corrida con un proveedor real y su evidencia de costo por ejecución y latencia.
 
