@@ -64,6 +64,13 @@ El build y el arranque de los cuatro servicios se verificaron con Docker real. T
 
 ## Instalación
 
+Desde un directorio distinto, para reproducir el clon:
+
+```powershell
+git clone https://github.com/FedeGonzalo16/-API-de-producci-n-y-monitoreo-activo.git
+Set-Location -LiteralPath './-API-de-producci-n-y-monitoreo-activo'
+```
+
 Desde la raíz del proyecto, en PowerShell:
 
 ```powershell
@@ -139,9 +146,11 @@ Remove-Item Env:RUN_REDIS_INTEGRATION
 
 `.github/workflows/tests.yml` prepara las pruebas para cada push, pull request o ejecución manual. Ejecuta Python 3.14 en Linux y Windows, comprueba dependencias y agrega un job Linux con Redis real y modelos simulados. No necesita secretos de OpenAI. Las acciones están fijadas por SHA y el token tiene permisos de lectura del repositorio.
 
-El test de SIGTERM real corre en Linux; en Windows se prueban la adaptación del manejador y el cierre mediante el evento de parada. La integración Redis usa un namespace temporal y no hace FLUSHDB. Los jobs no levantan Phoenix ni generan evidencia de costos. El workflow está preparado y validado localmente como configuración; todavía no se ejecutó en GitHub porque el repositorio no se publicó.
+El test de SIGTERM real corre en Linux; en Windows se prueban la adaptación del manejador y el cierre mediante el evento de parada. La integración Redis usa un namespace temporal y no hace FLUSHDB. Los jobs no levantan Phoenix ni generan evidencia de costos. El workflow ya se ejecutó en GitHub: los jobs de Linux y Redis real pasaron en la primera corrida. El estado de Windows y de las ejecuciones posteriores se consulta en [Actions](https://github.com/FedeGonzalo16/-API-de-producci-n-y-monitoreo-activo/actions).
 
 ### Resultados comprobados con infraestructura real
+
+La publicación se verificó desde un clon limpio de GitHub: build correcto y 58 pruebas aprobadas en Linux/Docker, incluyendo Redis real y la señal SIGTERM, sin omisiones.
 
 Se enviaron cinco solicitudes concurrentes a FastAPI. Las cinco terminaron en DONE. Redis, el worker y Phoenix eran servicios reales en Docker; el backend del modelo era mock y los contenedores de prueba recibieron la clave de OpenAI vacía.
 
@@ -172,7 +181,7 @@ Las [capturas y sus condiciones](screenshots/README.md) y el [registro de result
 | Cinco solicitudes concurrentes | scripts/load_test.py y tests/test_load.py | Cinco DONE con API, worker y Redis reales; modelo mock |
 | Capturas de costo y p95 | screenshots/README.md | p95 mock capturado; costo y corrida con proveedor pendientes |
 | README y dependencias | README.md y requirements.txt | Preparados |
-| Repo público y clone limpio | Publicación e instalación desde GitHub | Pendiente |
+| Repo público y clone limpio | Repositorio público, clon desde GitHub y build Docker | Verificado; 58 pruebas aprobadas desde el clon limpio |
 
 ## Uso
 
@@ -315,7 +324,7 @@ Guardar en screenshots/ capturas de la lista de trazas, una traza detallada, el 
 
 Las capturas incluidas se tomaron del dashboard real con modelos simulados. Falta una corrida de cinco solicitudes con proveedor real y su evidencia de costos y latencia cuando haya saldo y autorización. Los ceros o campos vacíos de costo en el mock no se presentan como costo de llamadas reales.
 
-También falta publicar el repositorio y comprobar un git clone en limpio. La entrega no se declara completa hasta realizar esas verificaciones y reunir la evidencia pedida.
+El [repositorio es público](https://github.com/FedeGonzalo16/-API-de-producci-n-y-monitoreo-activo) y se verificó un git clone desde GitHub, el build de esa copia y las 58 pruebas dentro de su imagen, con Redis real y sin omisiones. Lo pendiente de la consigna es la corrida con un proveedor real y su evidencia de costo por ejecución y latencia.
 
 ## Estructura de carpetas
 

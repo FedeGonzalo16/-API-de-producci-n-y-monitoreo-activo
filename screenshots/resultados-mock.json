@@ -54,5 +54,15 @@
    "trace_id": "bfca473e2ecaba252257e02db38bc2ea",
    "status": "DONE"
   }
- ]
+ ],
+ "clean_clone": {
+  "remote": "https://github.com/FedeGonzalo16/-API-de-producci-n-y-monitoreo-activo.git",
+  "source_commit": "26bbe4f215dfc9d69f2c236eb426f789c707b0e7",
+  "docker_build": "passed",
+  "linux_suite_with_real_redis": {
+   "passed": 58,
+   "skipped": 0
+  },
+  "note": "Las actualizaciones posteriores a ese commit solo documentan los resultados"
+ }
 }
