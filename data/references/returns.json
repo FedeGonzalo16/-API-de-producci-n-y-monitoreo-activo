@@ -1,0 +1,5 @@
+{
+  "source_id": "returns",
+  "title": "Variación de precios y alcance del dataset de práctica",
+  "content": "La variación porcentual entre el primer y último cierre es (ultimo/primero-1)*100. Es una variación del precio, sin dividendos, comisiones ni ajustes corporativos. Las series ALFA y BETA del dataset mercado_demo son ficticias y están expresadas en unidades monetarias de práctica por sesión diaria. No son cotizaciones de instrumentos reales ni datos en tiempo real. Las conclusiones deben nombrar período, ventana y estas limitaciones. Esta práctica es descriptiva: comparar RSI, SMA y variación no permite prometer resultados futuros."
+}

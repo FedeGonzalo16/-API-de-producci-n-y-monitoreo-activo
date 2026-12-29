@@ -1,0 +1,58 @@
+{
+ "verified_at_utc": "2026-12-29T23:09:14.694493+00:00",
+ "mode": "mock",
+ "infrastructure": "Docker con Redis, Phoenix, API y worker reales",
+ "openai_calls": 0,
+ "batch_id": "load-e89a118bc9604a74a2d2959fd615414c",
+ "requests": 5,
+ "completed": 5,
+ "client_acceptance_p95_ms": 58.948,
+ "client_end_to_end_p95_ms": 572.874,
+ "client_percentile_method": "nearest_rank",
+ "phoenix_p95_display": "0.28 s",
+ "phoenix_p95_source": "Tooltip del dashboard en 03-latencia-p95-mock.png, capturado cuando solo existian las cinco trazas de esta corrida",
+ "llm_cost_per_execution": null,
+ "cost_note": "Sin llamadas al proveedor no hay evidencia de costo LLM real. Los valores cero o vacios de Phoenix corresponden al mock.",
+ "linux_suite": {
+  "passed": 57,
+  "skipped": 1,
+  "skipped_reason": "Integracion Redis optativa ejecutada por separado"
+ },
+ "real_redis_integration": "passed",
+ "hitl": {
+  "job_id": "1a091fc9-618c-4302-84ab-34882981acc2",
+  "paused": "WAITING_APPROVAL",
+  "after_api_worker_and_redis_restart": "WAITING_APPROVAL",
+  "approved_result": "DONE",
+  "duplicate_approval_http": 409,
+  "rejected_result": "REJECTED",
+  "report_file": "1a091fc9-618c-4302-84ab-34882981acc2.json"
+ },
+ "traces": [
+  {
+   "job_id": "6f8ed850-01f0-41a5-8f39-39518aa7a61f",
+   "trace_id": "b6682f32fe675c64ca9adaa3f4255e97",
+   "status": "DONE"
+  },
+  {
+   "job_id": "f6983e50-b0f2-49f0-ad8e-c99d81fdcf1b",
+   "trace_id": "f61d75d73ace7f16c2f8040869da53eb",
+   "status": "DONE"
+  },
+  {
+   "job_id": "a542bc98-5c26-4db2-9692-b0d50810a410",
+   "trace_id": "f23a7b0aa2adfc53eccbf445c528224b",
+   "status": "DONE"
+  },
+  {
+   "job_id": "fdc2edd1-ffa9-41b5-b0e7-216422710542",
+   "trace_id": "2459664cae2f3f09f0d1ccc7aa5cbac5",
+   "status": "DONE"
+  },
+  {
+   "job_id": "3d1eb5b3-02f9-4f68-bd73-d8e2047ffdc9",
+   "trace_id": "bfca473e2ecaba252257e02db38bc2ea",
+   "status": "DONE"
+  }
+ ]
+}

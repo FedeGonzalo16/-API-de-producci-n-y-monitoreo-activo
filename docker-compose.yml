@@ -1,0 +1,61 @@
+x-app: &app
+  build: .
+  image: preentrega7-api:local
+  env_file:
+    - config/.env
+  environment:
+    REDIS_URL: redis://redis:6379/0
+    PHOENIX_COLLECTOR_ENDPOINT: http://phoenix:6006/v1/traces
+  restart: unless-stopped
+  init: true
+  security_opt:
+    - no-new-privileges:true
+  depends_on:
+    redis:
+      condition: service_healthy
+    phoenix:
+      condition: service_started
+  volumes:
+    - app_data:/app/artifacts
+
+services:
+  redis:
+    image: redis@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71
+    command: ["redis-server", "--appendonly", "yes"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  phoenix:
+    image: arizephoenix/phoenix@sha256:0c984da94a6a911261c0fd644119c942f2174c07edc93a905b30131daf9a6ee8
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6006:6006"
+    environment:
+      PHOENIX_WORKING_DIR: /data
+      PHOENIX_ENABLE_AUTH: "false"
+    volumes:
+      - phoenix_data:/data
+  api:
+    <<: *app
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/ready', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  worker:
+    <<: *app
+    stop_grace_period: 30s
+    command: ["python", "-m", "app.worker"]
+volumes:
+  redis_data:
+  phoenix_data:
+  app_data:

@@ -1,0 +1,5 @@
+{
+  "source_id": "sma",
+  "title": "Media móvil simple SMA y comparación con el cierre",
+  "content": "SMA (Simple Moving Average), o media móvil simple, es la suma de los últimos n cierres dividida por n. Se usa SMA20 por defecto, con 20 sesiones como mínimo. El cálculo utiliza cierres y no precios intradiarios. La distancia del cierre a la SMA es (ultimo_cierre/SMA-1)*100. Estar por encima de una SMA describe una relación con su promedio reciente; por sí solo no confirma una tendencia ni predice un rendimiento. Una SMA larga suaviza la serie e introduce retraso."
+}

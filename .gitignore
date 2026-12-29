@@ -1,0 +1,16 @@
+/.venv/
+/config/.env
+.env
+!.env.example
+__pycache__/
+*.py[cod]
+/artifacts/
+/docs/
+/.pytest_cache/
+/.mypy_cache/
+/.ruff_cache/
+/.github/modernize/.runtime/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*

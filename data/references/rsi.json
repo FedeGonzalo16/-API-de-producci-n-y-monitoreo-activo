@@ -1,0 +1,5 @@
+{
+  "source_id": "rsi",
+  "title": "RSI de Wilder: cálculo e interpretación",
+  "content": "RSI (Relative Strength Index) es un oscilador de momento de 0 a 100. Para un período n se usan n cambios de cierre, por lo que se necesitan al menos n+1 cierres. La ganancia y pérdida medias iniciales son promedios simples de los primeros n cambios. Las siguientes se suavizan con Wilder: media_nueva=(media_anterior*(n-1)+valor_actual)/n. RSI=100-100/(1+ganancia_media/perdida_media). En esta práctica, si ambas medias son cero se devuelve 50; si solo la pérdida es cero, 100; si solo la ganancia es cero, 0. Se usa n=14 por defecto. Las referencias tradicionales de 70 y 30 describen niveles de momento y no predicen el siguiente precio. El RSI puede permanecer extremo durante tendencias fuertes. No se traduce automáticamente en una orden de compra o venta."
+}

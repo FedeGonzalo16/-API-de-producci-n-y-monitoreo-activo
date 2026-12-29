@@ -1,0 +1,12 @@
+*
+!requirements.txt
+!app/
+!app/**
+!orchestrator/
+!orchestrator/**
+!scripts/
+!scripts/**
+!data/
+!data/**
+**/__pycache__/
+**/*.pyc
